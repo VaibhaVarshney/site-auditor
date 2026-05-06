@@ -255,7 +255,8 @@ st.markdown("""
 # ── Input ──────────────────────────────────────────────────────────────────────
 col1, col2, col3 = st.columns([1, 3, 1])
 with col2:
-    url = st.text_input("", placeholder="https://yourwebsite.com", label_visibility="collapsed")
+    url = st.text_input(
+        "", placeholder="https://yourwebsite.com", label_visibility="collapsed")
     run = st.button("🔍  Generate Site Audit", use_container_width=True)
 
 
@@ -318,22 +319,24 @@ Be specific to the actual website. Do not use generic advice. Reference real ele
 
 
 def score_class(s):
-    if s >= 70: return "score-high"
-    if s >= 45: return "score-mid"
+    if s >= 70:
+        return "score-high"
+    if s >= 45:
+        return "score-mid"
     return "score-low"
 
 
 def run_audit(url: str):
     client = anthropic.Anthropic(api_key=st.secrets["ANTHROPIC_API_KEY"])
-    
+
     response = client.messages.create(
-        model="claude-sonnet-4-20250514",
+        model="claude-sonnet-4-6",
         max_tokens=2000,
         tools=[{"type": "web_search_20250305", "name": "web_search"}],
         system=SYSTEM_PROMPT,
         messages=[{"role": "user", "content": f"Audit this website: {url}"}],
     )
-    
+
     # Extract text from response
     full_text = ""
     for block in response.content:
@@ -350,7 +353,7 @@ def run_audit(url: str):
             {"role": "user", "content": "Now provide the final JSON audit based on your research."}
         ]
         response2 = client.messages.create(
-            model="claude-sonnet-4-20250514",
+            model="claude-sonnet-4-6",
             max_tokens=2000,
             system=SYSTEM_PROMPT,
             messages=messages,
